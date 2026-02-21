@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شهد ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background: linear-gradient(135deg,#1a0033,#4b006e,#800040);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+  transition: background 5s linear;
+  min-height:220vh;
+}
+
+.fade-in{
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeIn 1s forwards;
+}
+@keyframes fadeIn{
+  to{opacity:1; transform:translateY(0);}
+}
+
+.hidden{display:none;}
+
+input{
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  width:220px;
+  text-align:center;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff3366;
+  color:white;
+  cursor:pointer;
+  margin-top:15px;
+  transition:0.3s;
+}
+button:hover{background:#ff0044;}
+
+#showMsgBtn:hover{
+  box-shadow:0 0 25px #ff66aa,0 0 50px #ff66aa;
+  transform:scale(1.1);
+}
+
+.counter-box{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin:30px auto;
+}
+.time-card{
+  background:rgba(255,255,255,0.1);
+  padding:15px;
+  border-radius:15px;
+  width:100px;
+  box-shadow:0 0 15px rgba(255,0,100,0.4);
+}
+.time-card span{
+  font-size:20px;
+  font-weight:bold;
+  display:block;
+}
+
+.image-container{
+  display:inline-block;
+  margin:15px;
+}
+img{
+  width:200px;
+  border-radius:20px;
+  box-shadow:0 0 20px pink;
+  transition:0.3s;
+}
+img:hover{transform:scale(1.05);}
+
+.caption{margin-top:8px;color:#ffb6c1;}
+
+.love-message{
+  background:rgba(255,0,100,0.2);
+  padding:25px;
+  border-radius:15px;
+  margin:40px auto;
+  width:80%;
+  font-size:20px;
+  box-shadow:0 0 25px rgba(255,0,100,0.5);
+  display:none;
+}
+
+.anniversary{
+  font-size:22px;
+  color:#ff99cc;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+  <h2>🔒 كلمه السر ي قلبي ❤️</h2>
+  <p>اكتبي كلمة السر عشان تدخلي ي شهودة💖</p>
+  <input type="password" id="pass" placeholder="كلمة السر">
+  <br>
+  <button onclick="checkPass()">دخول 💌</button>
+  <p id="msg"></p>
+</div>
+
+<div id="main" class="hidden">
+
+<h1>شهوده ❤️</h1>
+<h3>بداية عمري معاكي من 23/12/2025 💍</h3>
+
+<div class="counter-box">
+  <div class="time-card"><span id="years">0</span>سنة</div>
+  <div class="time-card"><span id="months">0</span>شهر</div>
+  <div class="time-card"><span id="days">0</span>يوم</div>
+  <div class="time-card"><span id="hours">0</span>ساعة</div>
+  <div class="time-card"><span id="minutes">0</span>دقيقة</div>
+  <div class="time-card"><span id="seconds">0</span>ثانية</div>
+</div>
+
+<div id="anniversaryMsg" class="anniversary"></div>
+
+<h2>ذكرياتنا 📸</h2>
+
+<div class="image-container">
+  <img src="snapchat-251723413.jpg">
+  <div class="caption">انتي نور عيني وقلبي وسبب سعادتي ✨</div>
+</div>
+
+<div class="image-container">
+  <img src="IMG-20260218-WA0025.jpg">
+  <div class="caption">وجودك بيخليني أحس إن الدنيا بخير 💖</div>
+</div>
+
+<div class="image-container">
+  <img src="IMG-20260218-WA0024.jpg">
+  <div class="caption">كل لحظة معاكي عمر تاني 💌</div>
+</div>
+
+<div class="image-container">
+  <img src="IMG-20251229-WA0104.jpg">
+  <div class="caption">ضحكتك حياة لقلبي 🌹</div>
+</div>
+
+<div class="image-container">
+  <img src="mohamed-us-shahd.jpg">
+  <div class="caption">أنا ملكك وروحي معاكي للأبد ❤️</div>
+</div>
+
+<button id="showMsgBtn">لسه مخلصتش يا قلبي 😍</button>
+
+<div class="love-message" id="loveMsg">
+شهد يا روحي انتي كل حياتي ومهما حصل هفضل جنبك ومش هبعد عنك تاني ابدا 💖
+</div>
+
+<h2>بحبك ي شهوده 💖</h2>
+
+<audio id="bgMusic" loop autoplay>
+  <source src="تملي معاك.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+var correctPassword="27/7/2007";
+function checkPass(){
+  if(document.getElementById("pass").value===correctPassword){
+    document.getElementById("login").style.display="none";
+    document.getElementById("main").classList.remove("hidden");
+    document.getElementById("bgMusic").play();
+  }else{
+    document.getElementById("msg").innerHTML="❌ كلمة السر غلط";
+  }
+}
+
+// عداد سنين وشهور حقيقي
+var startDate = new Date("2025-12-23T00:00:00");
+
+function updateCounter(){
+  var now = new Date();
+
+  var years = now.getFullYear() - startDate.getFullYear();
+  var months = now.getMonth() - startDate.getMonth();
+  var days = now.getDate() - startDate.getDate();
+
+  if(days < 0){
+    months--;
+    var lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += lastMonth.getDate();
+  }
+
+  if(months < 0){
+    years--;
+    months += 12;
+  }
+
+  var diff = now - startDate;
+  var hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  var minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+  var seconds = Math.floor((diff%(1000*60))/1000);
+
+  document.getElementById("years").innerText=years;
+  document.getElementById("months").innerText=months;
+  document.getElementById("days").innerText=days;
+  document.getElementById("hours").innerText=hours;
+  document.getElementById("minutes").innerText=minutes;
+  document.getElementById("seconds").innerText=seconds;
+
+  if(years >= 1){
+    document.getElementById("anniversaryMsg").innerHTML="💖 كل سنة وانتي معايا يا روحي 💖";
+  }
+}
+setInterval(updateCounter,1000);
+
+document.getElementById("showMsgBtn").onclick=function(){
+  document.getElementById("loveMsg").style.display="block";
+  this.style.display="none";
+};
+</script>
+
+</body>
+</html>
